@@ -288,7 +288,14 @@ npm run db:console:prod
 npm run db:seed
 ```
 
-## 🚀 Deployment
+## 🚀 CI & Deployment
+
+### Continuous Integration
+This project uses GitHub Actions to ensure code quality. On every push and Pull Request to `main` or `ag-complete-v1`, the workflow:
+1. Installs dependencies clean (`npm ci`)
+2. Runs verification checks (`npm run verify`)
+3. Builds the project (`npm run build`)
+
 
 ### Deploy to Cloudflare Pages
 
