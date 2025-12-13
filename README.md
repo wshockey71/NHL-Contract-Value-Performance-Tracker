@@ -83,6 +83,20 @@ npm run build
 # Start development server
 npm run dev:sandbox
 
+## ✅ Verification
+
+To verify the installation and API health:
+
+```bash
+# Verify v1 endpoints and basic health
+npm run verify
+```
+
+This script checks:
+- Home page accessibility
+- API endpoints (Teams, Players, Dashboard)
+- Response structure validity
+
 # Or use PM2 (recommended)
 pm2 start ecosystem.config.cjs
 pm2 logs nhl-tracker --nostream

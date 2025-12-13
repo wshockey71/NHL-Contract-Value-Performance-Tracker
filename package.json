@@ -14,7 +14,8 @@
     "db:seed": "wrangler d1 execute nhl-db-production --local --file=./seed.sql",
     "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed",
     "db:console:local": "wrangler d1 execute nhl-db-production --local",
-    "clean-port": "fuser -k 3000/tcp 2>/dev/null || true"
+    "clean-port": "fuser -k 3000/tcp 2>/dev/null || true",
+    "verify": "tsx scripts/verify-v1.ts"
   },
   "dependencies": {
     "hono": "^4.10.7"
@@ -23,8 +24,9 @@
     "@cloudflare/workers-types": "^4.20250705.0",
     "@hono/vite-build": "^1.2.0",
     "@hono/vite-dev-server": "^0.18.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.0",
     "vite": "^6.3.5",
-    "wrangler": "^4.4.0",
-    "typescript": "^5.0.0"
+    "wrangler": "^4.4.0"
   }
 }
