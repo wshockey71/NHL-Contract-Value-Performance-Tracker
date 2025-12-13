@@ -1,0 +1,103 @@
+{
+  "valueAssessment": {
+    "description": "Configuration for player contract value assessment algorithm",
+    "version": "1.0.0",
+    "lastUpdated": "2025-12-09",
+    
+    "weights": {
+      "description": "Weight multipliers for different stats in value calculation",
+      "goals": 1.5,
+      "assists": 1.0,
+      "points": 0.5,
+      "toi": 0.3,
+      "plusMinus": 0.2,
+      "hits": 0.05,
+      "blocks": 0.05
+    },
+    
+    "positionAdjustments": {
+      "description": "Position-based multipliers to account for different expectations",
+      "C": 1.0,
+      "LW": 0.95,
+      "RW": 0.95,
+      "D": 1.2,
+      "G": 1.5
+    },
+    
+    "ageFactors": {
+      "description": "Age-based value adjustments (prime age = 1.0)",
+      "18-22": 0.85,
+      "23-27": 1.0,
+      "28-30": 0.95,
+      "31-33": 0.85,
+      "34+": 0.7
+    },
+    
+    "thresholds": {
+      "description": "Value score ranges for classification (0-100 scale)",
+      "undervalued": {
+        "min": 70,
+        "max": 100,
+        "label": "Undervalued"
+      },
+      "fairValue": {
+        "min": 45,
+        "max": 69,
+        "label": "Fair Value"
+      },
+      "overvalued": {
+        "min": 0,
+        "max": 44,
+        "label": "Overvalued"
+      }
+    },
+    
+    "leagueAverages": {
+      "description": "2023-24 NHL league averages for normalization",
+      "avgCapHit": 3.2,
+      "avgPoints": 25,
+      "avgGoals": 10,
+      "avgAssists": 15,
+      "avgTOI": 16.5,
+      "avgGamesPlayed": 70
+    },
+    
+    "calculationFormula": {
+      "description": "How the value score is calculated",
+      "steps": [
+        "1. Calculate production score: (goals * 1.5 + assists * 1.0 + plusMinus * 0.2 + (TOI/20) * 0.3) * games_played/82",
+        "2. Apply position adjustment multiplier",
+        "3. Apply age factor adjustment",
+        "4. Calculate cost efficiency: production_score / cap_hit",
+        "5. Normalize to 0-100 scale using league averages",
+        "6. Compare to thresholds to assign label"
+      ],
+      "formula": "value_score = ((production_score * position_adj * age_factor) / cap_hit) * normalization_factor"
+    },
+    
+    "prediction": {
+      "description": "Configuration for contract prediction model",
+      "comparableCriteria": {
+        "maxAgeDifference": 3,
+        "minSimilarityScore": 0.7,
+        "positionMatch": true,
+        "minGamesPlayed": 50
+      },
+      "regressionFeatures": [
+        "age",
+        "points_per_game",
+        "goals_per_game",
+        "toi",
+        "position",
+        "recent_performance_trend"
+      ],
+      "contractLengthFactors": {
+        "23-25": 8,
+        "26-28": 7,
+        "29-31": 5,
+        "32-34": 3,
+        "35+": 1
+      }
+    }
+  }
+}
